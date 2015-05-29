@@ -3,32 +3,25 @@
 ## Jasper's Initial Model Idea
 
 ```
-                                                                  
-        ┌────────────────┐                                        
-        │Recipe          │                                        
-        │                │                                        
-        │title           │                                        
-        │slug            │                                        
-        │picture         │                                        
-        │description     │                                        
-        │preparation_time│                                        
-        │cooking_time    │                                        
-        │waiting_time    │                                        
-        │num_persons     │     ┌────────────────┐                 
-        │ingredients     │     │RecipeIngredient│                 
-        │type            │     │                │                 
-        │source          │     │recipe          │     ┌──────────┐
-        │created         │     │ingredient      │     │Ingredient│
-        │updated         │     │form            │     │          │
-        └────────────────┘     │amount          │     │title     │
-          ┌───────────┐        │unit            │     └──────────┘
-          │RecipeStep │        └────────────────┘                 
-          │           │                                           
-          │recipe     │                                           
-          │order      │                                           
-          │picture    │                                           
-          │description│                                           
-          └───────────┘                                           
+┌───────────┐                            ┌────────────────┐                 
+│RecipeStep │                            │RecipeIngredient│                 
+│           │     ┌────────────────┐     │                │                 
+│recipe     ├─────▶Recipe          ◀─────┤recipe          │     ┌──────────┐
+│order      │     │                │     │ingredient      ├─────▶Ingredient│
+│picture    │     │title           │     │form            │     │          │
+│description│     │slug            │     │amount          │     │title     │
+└───────────┘     │picture         │     │unit            │     └──────────┘
+                  │description     │     └────────────────┘                 
+                  │preparation_time│                                        
+                  │cooking_time    │                                        
+                  │waiting_time    │                                        
+                  │num_persons     │                                        
+                  │ingredients     │                                        
+                  │type            │                                        
+                  │source          │                                        
+                  │created         │                                        
+                  │updated         │                                        
+                  └────────────────┘                                                                              
 ```
 
 ## Raymond's Initial Model Idea
