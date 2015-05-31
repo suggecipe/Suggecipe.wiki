@@ -26,7 +26,9 @@
 
 ## Raymond's Initial Model Idea
 
-Features
+
+
+## Features (todo: move)
 recipe suggestions
 recipe management
 ingredient management
