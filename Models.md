@@ -26,6 +26,75 @@
 
 ## Raymond's Initial Model Idea
 
+![ER](http://i.imgur.com/Xx9zTmE.png)
+
+```graphviz
+digraph er {
+  rankdir=LR;
+  graph [overlap=false, splines=false];
+  node [shape=record, fontname="serif"];
+
+  recipe [label="<e> Recipe
+    | title \l\
+    | description \l\
+    | created_at \l\
+    | updated_at \l\
+    | photo \l\
+    | favorite \l\
+    | prep_time \l\
+    | num_persons \l\
+    | <ingredients>ingredients [] \l\
+    | <directions> directions [] \l\
+    | <tags> tags [] \l\
+    | <bites> bites [] \l\
+    | <gallery> gallery [] \l\
+  "]
+  ingredient [label="<e> Ingredient
+    | title \l\
+    | photo \l\
+    | created_at \l\
+    | updated_at \l\
+    | <tags> tags [] \l\
+  "]
+  recipe_ingredient [label="<e> RecipeIngredient
+    | amount \l\
+    | unit \l\
+    | created_at \l\
+    | updated_at \l\
+    | <ingredient> ingredient \l\
+  "]
+
+  direction [label="<e> Direction
+    | sort_order \l\
+    | title \l\
+    | content \l\
+  "]
+  tag [label="<e> Tag
+    | title \l\
+    | created_at \l\
+    | updated_at \l\
+  "]
+  bite [label="<e> Bite
+    | created_at \l\
+    | location \l\
+  "]
+  gallery_image [label="<e> GalleryImage
+    | title \l\
+    | created_at \l\
+    | updated_at \l\
+  "]
+
+  recipe:directions -> direction:e
+  recipe:tags -> tag:e
+  recipe:ingredients -> recipe_ingredient:e
+  recipe:bites -> bite:e
+  recipe:gallery -> gallery_image:e
+
+  recipe_ingredient:ingredient -> ingredient:e
+
+  ingredient:tags -> tag:e
+}
+```
 
 
 ## Features (todo: move)
